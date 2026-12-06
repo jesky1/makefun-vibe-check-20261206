@@ -8,7 +8,8 @@ if (vibe.length > 199 || vibe.includes("\n")) {
   throw new Error("vibe must be one line of at most 199 characters");
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
+const outDir =
+  process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true }); // ensure the output directory exists
 writeFileSync(join(outDir, "entry.txt"), vibe, "utf8");
 console.log(vibe);
